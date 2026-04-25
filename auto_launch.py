@@ -332,9 +332,9 @@ def launch_and_setup(
         # 2. Create .env from our local values
         f"cd epinu-rfdetr-training && cat > .env <<'__ENV_EOF__'\n{env_contents}\n__ENV_EOF__",
         # 3. Run setup.sh (installs Docker, NVIDIA toolkit, builds image)
-        "cd epinu-rfdetr-training && bash experiment/runners/lambda/setup.sh",
+        "cd epinu-rfdetr-training && sudo bash experiment/runners/lambda/setup.sh",
         # 4. Prepare data
-        f"cd epinu-rfdetr-training && make prepare-data DATA_URL='{data_url}'",
+        f"cd epinu-rfdetr-training && sudo make prepare-data DATA_URL='{data_url}'",
     ]
 
     for cmd in commands:
